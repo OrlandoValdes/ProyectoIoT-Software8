@@ -1,0 +1,10 @@
+# Credenciales y datos locales
+config.py
+servidor/.env
+servidor/mosquitto/passwd
+servidor/mosquitto/data/
+buffer.json
+# Python
+servidor/.venv/
+__pycache__/
+CLAUDE.md

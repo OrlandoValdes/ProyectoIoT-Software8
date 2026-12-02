@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Monitoreo acústico</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Monitoreo acústico</h1>
+    <div class="sub"><span id="ubicacion">—</span> · <span id="device">esp32_01</span></div>
+  </div>
+  <span id="pill-disp" class="pastilla gris">sin datos</span>
+  <span id="pill-mqtt" class="pastilla gris">MQTT</span>
+  <div class="der">
+    <span>Última conexión: <b id="ultima">—</b></span>
+    <span>{{ usuario }}</span>
+    <a href="{{ url_for('logout') }}">Salir</a>
+  </div>
+</header>
+
+<main>
+  <!-- nivel en vivo -->
+  <section class="tarjeta c5">
+    <h2>Nivel sonoro (promedio 2 s)</h2>
+    <div class="nivel-db"><span id="db">—</span> <small>dB</small></div>
+    <div class="barra"><div id="barra"></div></div>
+    <div class="marcas" id="marcas"></div>
+    <div class="fila" style="margin-top:10px">
+      <span class="dato">Máximo del intervalo: <b id="dbmax">—</b> dB</span>
+      <span class="dato">Modo: <b id="modo">—</b></span>
+    </div>
+  </section>
+
+  <!-- alarma -->
+  <section class="tarjeta c4">
+    <h2>Alarma</h2>
+    <div id="alarma" class="estado-alarma n-normal">—</div>
+    <div class="fila" style="margin:10px 0 16px">
+      <span id="voz" class="voz"><i></i> <span>Voz</span></span>
+      <span id="confirmada" class="dato"></span>
+      <span id="armado" class="dato"></span>
+    </div>
+    <div class="fila">
+      <button class="primario" data-cmd="confirmar">Confirmar alarma</button>
+      <button data-cmd="silenciar">Silenciar buzzer</button>
+    </div>
+  </section>
+
+  <!-- salud del dispositivo -->
+  <section class="tarjeta c3">
+    <h2>Dispositivo</h2>
+    <div class="salud">
+      <div><span>Uptime</span><b id="uptime">—</b></div>
+      <div><span>RSSI Wi‑Fi</span><b id="rssi">—</b></div>
+      <div><span>Memoria libre</span><b id="mem">—</b></div>
+      <div><span>IP</span><b id="ip" style="font-size:14px">—</b></div>
+    </div>
+  </section>
+
+  <!-- gráfico -->
+  <section class="tarjeta c8">
+    <h2>Últimos 5 minutos</h2>
+    <svg id="grafico" preserveAspectRatio="none"></svg>
+    <div class="fila dato" style="margin-top:6px">
+      <span><span style="color:var(--acento)">━</span> promedio</span>
+      <span><span>┅</span> máximo</span>
+      <span>Líneas de color: umbrales del modo actual</span>
+    </div>
+  </section>
+
+  <!-- controles -->
+  <section class="tarjeta c4">
+    <h2>Configuración remota</h2>
+    <div class="controles">
+      <div class="fila">
+        <button data-cmd="armar">Armar</button>
+        <button class="peligro" data-cmd="desarmar">Desarmar</button>
+      </div>
+      <label>Modo de operación
+        <select id="sel-modo"><option value="clase">Clase</option><option value="examen">Examen</option></select>
+      </label>
+      <div>
+        <div class="dato" style="margin-bottom:4px">Umbrales (dB): aviso · alerta · crítico</div>
+        <div class="umbrales">
+          <input type="number" id="u-aviso" step="1">
+          <input type="number" id="u-alerta" step="1">
+          <input type="number" id="u-critico" step="1">
+        </div>
+      </div>
+      <div class="umbrales">
+        <label>Histéresis dB<input type="number" id="histeresis" value="3" step="0.5"></label>
+        <label>Sostenido s<input type="number" id="sostenido" value="3" step="1"></label>
+        <label>Enfriam. s<input type="number" id="enfriamiento" value="10" step="1"></label>
+      </div>
+      <div class="fila">
+        <button id="btn-modo">Solo cambiar modo</button>
+        <button class="primario" id="btn-umbral">Aplicar modo y umbrales</button>
+      </div>
+      <div id="msg" class="msg"></div>
+    </div>
+  </section>
+
+  <!-- historial -->
+  <section class="tarjeta c8">
+    <h2>Historial de eventos</h2>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Fecha y hora</th><th>Severidad</th><th>dB</th><th>Modo</th><th>Confirmada</th></tr></thead>
+        <tbody id="eventos"><tr><td colspan="5" class="dato">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- exportar -->
+  <section class="tarjeta c4">
+    <h2>Exportar CSV</h2>
+    <div class="controles">
+      <label>Desde <input type="date" id="desde"></label>
+      <label>Hasta <input type="date" id="hasta"></label>
+      <div class="fila">
+        <button data-exportar="lecturas">Lecturas</button>
+        <button data-exportar="eventos">Eventos</button>
+      </div>
+      <div class="dato">El audio nunca se guarda: solo se almacenan niveles en dB, voz sí/no y eventos.</div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

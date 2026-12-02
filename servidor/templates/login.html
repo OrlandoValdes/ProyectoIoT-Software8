@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Monitoreo acústico</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body class="login">
+  <form method="post">
+    <h1>Monitoreo acústico</h1>
+    <p>Sistema IoT · Aula 3-201</p>
+    <label>Usuario <input name="usuario" autocomplete="username" required autofocus></label>
+    <label>Contraseña <input name="clave" type="password" autocomplete="current-password" required></label>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button class="primario" type="submit">Ingresar</button>
+  </form>
+</body>
+</html>

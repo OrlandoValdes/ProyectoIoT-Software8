@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "/home/andrer/proyecto-software8/servidor/.venv/bin/python",
+      "runtimeArgs": ["/home/andrer/proyecto-software8/servidor/app.py"],
+      "cwd": "/home/andrer/proyecto-software8/servidor",
+      "port": 5000
+    }
+  ]
+}
