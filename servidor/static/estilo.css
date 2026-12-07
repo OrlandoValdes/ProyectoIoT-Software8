@@ -83,6 +83,11 @@ main { padding: 20px 24px; display: grid; gap: 16px;
 .controles label { font-size: 13px; color: var(--tenue); display: grid; gap: 4px; }
 .umbrales { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; justify-content: start; }
 .msg { font-size: 13px; min-height: 18px; }
+.simulador { display: grid; gap: 6px; margin: 0 0 16px; color: var(--tenue); font-size: 13px; }
+.simulador > span { display: flex; align-items: center; gap: 12px; }
+.simulador input { flex: 1; accent-color: var(--acento); }
+.simulador b { min-width: 55px; color: var(--texto); }
+.simulador small { line-height: 1.4; }
 
 /* ---------- tabla ---------- */
 table { width: 100%; border-collapse: collapse; font-size: 14px; }

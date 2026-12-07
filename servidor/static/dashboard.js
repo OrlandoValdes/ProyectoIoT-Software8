@@ -52,8 +52,9 @@ async function actualizar() {
     $("pill-mqtt").textContent = "servidor sin respuesta";
     return;
   }
-  $("pill-mqtt").className = "pastilla " + (datos.mqtt_conectado ? "ok" : "mal");
-  $("pill-mqtt").textContent = datos.mqtt_conectado ? "MQTT conectado" : "MQTT desconectado";
+  $("pill-mqtt").className = "pastilla " + (datos.modo_demo || datos.mqtt_conectado ? "ok" : "mal");
+  $("pill-mqtt").textContent = datos.modo_demo ? "Simulación local" :
+    (datos.mqtt_conectado ? "MQTT conectado" : "MQTT desconectado");
 
   const d = datos.dispositivos.find((x) => x.id === dispositivo) || datos.dispositivos[0];
   if (!d) return;
@@ -175,6 +176,26 @@ $("sel-modo").addEventListener("change", () => {     // al cambiar el modo, mues
   const u = UMBRALES_INICIALES[$("sel-modo").value];
   for (const k of ["aviso", "alerta", "critico"]) $("u-" + k).value = u[k];
 });
+
+const potenciometro = $("potenciometro");
+if (potenciometro) {
+  let envioNivel;
+  potenciometro.addEventListener("input", () => {
+    $("valor-potenciometro").textContent = potenciometro.value;
+    clearTimeout(envioNivel);
+    envioNivel = setTimeout(async () => {
+      try {
+        const r = await fetch("/api/simulacion", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ db: Number(potenciometro.value) }),
+        });
+        if (!r.ok) mensaje("No se pudo actualizar el nivel simulado", true);
+      } catch {
+        mensaje("No se pudo contactar al servidor", true);
+      }
+    }, 100);
+  });
+}
 
 document.querySelectorAll("[data-exportar]").forEach((b) =>
   b.addEventListener("click", () => {

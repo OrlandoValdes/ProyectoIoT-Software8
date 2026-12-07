@@ -13,7 +13,7 @@
     <div class="sub"><span id="ubicacion">—</span> · <span id="device">esp32_01</span></div>
   </div>
   <span id="pill-disp" class="pastilla gris">sin datos</span>
-  <span id="pill-mqtt" class="pastilla gris">MQTT</span>
+  <span id="pill-mqtt" class="pastilla gris">{% if demo_mode %}Simulación{% else %}MQTT{% endif %}</span>
   <div class="der">
     <span>Última conexión: <b id="ultima">—</b></span>
     <span>{{ usuario }}</span>
@@ -25,6 +25,14 @@
   <!-- nivel en vivo -->
   <section class="tarjeta c5">
     <h2>Nivel sonoro (promedio 2 s)</h2>
+    {% if demo_mode %}
+    <label class="simulador">
+      Potenciómetro de ruido simulado
+      <span><input id="potenciometro" type="range" min="30" max="100" step="1" value="35">
+      <b><span id="valor-potenciometro">35</span> dB</b></span>
+      <small>Mueve el control sobre los umbrales y mantenlo unos segundos para probar las alarmas.</small>
+    </label>
+    {% endif %}
     <div class="nivel-db"><span id="db">—</span> <small>dB</small></div>
     <div class="barra"><div id="barra"></div></div>
     <div class="marcas" id="marcas"></div>
@@ -51,7 +59,7 @@
 
   <!-- salud del dispositivo -->
   <section class="tarjeta c3">
-    <h2>Dispositivo</h2>
+    <h2>{% if demo_mode %}Simulación local{% else %}Dispositivo{% endif %}</h2>
     <div class="salud">
       <div><span>Uptime</span><b id="uptime">—</b></div>
       <div><span>RSSI Wi‑Fi</span><b id="rssi">—</b></div>

@@ -25,6 +25,7 @@ ESP32 + INMP441 ──Wi‑Fi/MQTT──► Mosquitto ──► puente.py ──
 | `db/monitoreo_acustico.sql` | PC | Esquema PostgreSQL con datos de prueba |
 | `servidor/app.py` | PC | Dashboard Flask: login, API, comandos y exportación CSV |
 | `servidor/puente.py` | PC | Suscriptor MQTT que guarda en PostgreSQL |
+| `servidor/iniciar_demo.bat` | Windows | Arranca una simulación local sin ESP32, MQTT ni PostgreSQL |
 | `servidor/iniciar.sh` | PC | Arranca Mosquitto y el dashboard |
 | `servidor/configurar_mqtt.sh` | PC | Crea las cuentas de Mosquitto (servidor y ESP32) |
 | `servidor/mosquitto/mosquitto.conf` | PC | Broker: puerto 1883, autenticación obligatoria |
@@ -40,6 +41,20 @@ ESP32 + INMP441 ──Wi‑Fi/MQTT──► Mosquitto ──► puente.py ──
 | OLED SSD1306 (I²C 0x3C) | VCC → 3V3, GND, SDA → D21, SCL → D22 |
 
 No uses VIN (5 V) para el micrófono ni para la OLED. Revisa que todos los GND compartan el mismo riel de la protoboard.
+
+---
+
+## Demo en Windows sin el dispositivo
+
+Se puede probar el dashboard y las alarmas sin ESP32, micrófono, Mosquitto ni PostgreSQL:
+
+1. Instala Python 3.10 o superior para Windows, marcando la opción de añadir Python al PATH.
+2. Ejecuta `servidor\iniciar_demo.bat`. La primera ejecución crea `.venv` e instala las dependencias.
+3. Cuando la ventana indique que el dashboard está disponible, abre `http://localhost:5000`.
+4. Ingresa con `admin` / `admin123`. En el control **Potenciómetro de ruido simulado**, mueve el nivel sobre los umbrales y mantenlo unos segundos para probar las alarmas. Los botones de confirmar, armar, desarmar y configuración también se aplican localmente.
+5. Para detenerlo, pulsa `Ctrl+C` en la ventana del servidor.
+
+El nivel simulado representa dB aproximados y no requiere ni captura audio. Esta demo guarda los datos solo en memoria; al detener el servidor se reinicia. Para conectar un ESP32, utiliza el modo de producción descrito a continuación.
 
 ---
 
