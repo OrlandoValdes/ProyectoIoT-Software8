@@ -1,6 +1,7 @@
 # Sistema IoT de monitoreo acústico y detección de actividad de voz
 
-Proyecto 1, Desarrollo de Software VIII ("Python para IoT"), Universidad Tecnológica de Panamá, Grupo 2.
+Proyecto 1, Desarrollo de Software VIII ("Python para IoT"), Universidad Tecnológica de Panamá, Grupo 5.
+Integrantes: AHMED DIAZ (8-974-474), GUSTAVO DOMINGUEZ (20-43-7967), AARON ORTIZ (8-1029-2487), ANDRE REBOULET (8-1026-1624), ORLANDO VALDÉS (8-997-1296) 
 
 Un ESP32 con MicroPython escucha el aula con un micrófono INMP441 conectado por I²S. Calcula el nivel sonoro (dB) y la actividad de voz y, sin depender del servidor, decide si activa alarmas (LEDs, buzzer y OLED). Por Wi‑Fi y MQTT envía solo números y eventos en JSON a un servidor en una PC local. El servidor guarda los datos en PostgreSQL y muestra un dashboard web.
 
